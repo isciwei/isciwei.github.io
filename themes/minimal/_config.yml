@@ -1,0 +1,6 @@
+# Minimal theme configuration
+menu:
+  Home: /
+  Archives: /archives/
+  About: /about/
+description: "记录技术、代码与日常思考。"
