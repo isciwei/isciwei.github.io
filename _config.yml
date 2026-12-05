@@ -3,12 +3,12 @@
 ## Source: https://github.com/hexojs/hexo/
 
 # Site
-title: Hexo
+title: isciwei
 subtitle: ''
-description: ''
+description: '记录技术、代码与日常思考。'
 keywords:
-author: John Doe
-language: en
+author: isciwei
+language: zh-CN
 timezone: ''
 
 # URL
@@ -96,7 +96,7 @@ ignore:
 # Extensions
 ## Plugins: https://hexo.io/plugins/
 ## Themes: https://hexo.io/themes/
-theme: landscape
+theme: minimal
 
 # Deployment
 ## Docs: https://hexo.io/docs/one-command-deployment

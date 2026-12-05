@@ -1,0 +1,22 @@
+<section class="hero">
+  <p class="eyebrow">PERSONAL NOTES · TECHNOLOGY · LIFE</p>
+  <h1>记录技术，<br class="mobile-break">也记录思考。</h1>
+  <p class="hero-description"><%= theme.description || '在这里分享技术实践、学习笔记与日常思考。' %></p>
+  <a class="text-link" href="<%- url_for('/archives/') %>">浏览全部文章 <span aria-hidden="true">→</span></a>
+</section>
+<section class="post-section">
+  <div class="section-heading">
+    <h2>最新文章</h2>
+    <a href="<%- url_for('/archives/') %>">查看归档 <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="post-list">
+    <% page.posts.each(function(post) { %>
+      <article class="post-card">
+        <div class="post-meta"><time datetime="<%= date_xml(post.date) %>"><%= date(post.date, 'YYYY.MM.DD') %></time><% if (post.categories && post.categories.length) { %><span class="meta-dot">·</span><span><%= post.categories.map(c => c.name).join(' / ') %></span><% } %></div>
+        <h3><a href="<%- url_for(post.path) %>"><%= post.title %></a></h3>
+        <% if (post.excerpt) { %><p><%- strip_html(post.excerpt).replace(/\s+/g, ' ').slice(0, 120) %></p><% } %>
+      </article>
+    <% }) %>
+  </div>
+  <nav class="pagination"><%- paginator({ prev_text: '← 更新文章', next_text: '更早文章 →', escape: false }) %></nav>
+</section>

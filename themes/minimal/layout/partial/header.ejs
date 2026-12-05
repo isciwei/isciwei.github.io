@@ -1,0 +1,9 @@
+<header class="site-header">
+  <a class="brand" href="<%- url_for('/') %>"><span class="brand-mark">i.</span><span><%= config.title %></span></a>
+  <button class="menu-toggle" type="button" aria-label="打开导航" aria-expanded="false"><span></span><span></span></button>
+  <nav class="site-nav" aria-label="主导航">
+    <% Object.keys(theme.menu || { Home: '/', Archives: '/archives/', About: '/about/' }).forEach(function(name) { const path = (theme.menu || { Home: '/', Archives: '/archives/', About: '/about/' })[name]; %>
+      <a href="<%- url_for(path) %>" class="<%= (path === '/' && is_home()) || (path !== '/' && (is_archive() || is_page(path.replace(/^\//, '').replace(/\/$/, '')))) ? 'active' : '' %>"><%= name === 'Home' ? '首页' : name === 'Archives' ? '归档' : name === 'About' ? '关于' : name %></a>
+    <% }) %>
+  </nav>
+</header>

@@ -1,0 +1,14 @@
+<section class="page-heading">
+  <p class="eyebrow">THE ARCHIVE</p>
+  <h1>文章归档</h1>
+  <p>一些持续积累的笔记与想法。</p>
+</section>
+<div class="archive-list">
+  <% page.posts.each(function(post) { %>
+    <article class="archive-item">
+      <time datetime="<%= date_xml(post.date) %>"><%= date(post.date, 'YYYY.MM.DD') %></time>
+      <a href="<%- url_for(post.path) %>"><%= post.title %></a>
+    </article>
+  <% }) %>
+</div>
+<nav class="pagination"><%- paginator({ prev_text: '← 更新文章', next_text: '更早文章 →', escape: false }) %></nav>
